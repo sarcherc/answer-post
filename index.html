@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>答案郵筒 | A Piece of Answer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=LXGW+WenKai+TC:wght@300;400;700&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <header class="top-bar">
+    <div class="brand-mark">A PIECE OF ANSWER</div>
+    <button
+      id="soundToggle"
+      class="icon-btn"
+      type="button"
+      aria-label="切換音效"
+      title="切換音效"
+    >
+      <span class="sound-icon" id="soundIcon">🔊</span>
+      <span class="sound-label" id="soundLabel">音效開啟</span>
+    </button>
+  </header>
+
+  <main class="container">
+    <section class="greeting-section" id="greetingSection">
+      <p class="eyebrow">A PIECE OF ANSWER</p>
+      <h1 class="greeting-title" id="greetingTitle">歡迎來到《答案郵筒》</h1>
+      <p class="greeting-subtitle" id="greetingSubtitle">
+        請先靜下心來，在心中默想一個困擾你、或你想知道結果的問題。<br />
+        當你準備好時，按下按鈕打開郵筒，拿取屬於你的那一封信。
+      </p>
+    </section>
+
+    <section class="postbox-stage" aria-live="polite">
+      <div class="postbox-wrapper" id="postboxWrapper" data-state="closed">
+        <!-- 郵筒主體 -->
+        <div class="postbox-scene" id="postboxScene">
+          <div class="postbox">
+            <!-- 郵筒圓頂 -->
+            <div class="postbox-dome">
+              <div class="dome-rim"></div>
+              <div class="dome-crest">✦</div>
+            </div>
+
+            <!-- 郵筒箱身 -->
+            <div class="postbox-body">
+              <!-- 投遞口 -->
+              <div class="mail-slot-plate">
+                <div class="mail-slot"></div>
+              </div>
+
+              <!-- 郵筒內部（開門時顯現暖光與信件） -->
+              <div class="postbox-interior">
+                <div class="interior-glow"></div>
+                <div class="interior-stack">
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+
+              <!-- 可開啟的前門 -->
+              <div class="postbox-door" id="postboxDoor">
+                <div class="door-frame">
+                  <div class="door-plaque">
+                    <span class="plaque-en">A PIECE OF ANSWER</span>
+                    <strong class="plaque-zh">答案郵筒</strong>
+                    <span class="plaque-sub">POSTBOX · 365</span>
+                  </div>
+                  <div class="door-latch">
+                    <div class="latch-ring"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 郵筒底座 -->
+            <div class="postbox-base"></div>
+          </div>
+        </div>
+
+        <!-- 3D 飛出的信件與明信片動畫層 -->
+        <div class="mail-rush-layer" id="mailRushLayer" aria-hidden="true"></div>
+
+        <!-- 取出的專屬信箋結果卡 -->
+        <div class="letter-card" id="letterCard" aria-hidden="true">
+          <div class="letter-inner">
+            <div class="corner corner-tl"></div>
+            <div class="corner corner-tr"></div>
+            <div class="corner corner-bl"></div>
+            <div class="corner corner-br"></div>
+
+            <div class="letter-header">
+              <div class="letter-header-left">
+                <span class="letter-en">A PIECE OF ANSWER</span>
+                <span class="letter-title-zh">答案郵筒</span>
+                <span class="letter-number" id="pageNumber">第 — 號信</span>
+              </div>
+              <div class="letter-stamp-area" aria-label="3.65 HKD 郵票與即日郵戳">
+                <div class="letter-postmark">
+                  <div class="postmark-waves" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="postmark-circle">
+                    <span class="postmark-top">答案郵筒</span>
+                    <span class="postmark-date" id="postmarkDate">2026.12.22</span>
+                    <span class="postmark-bottom">HONG KONG</span>
+                  </div>
+                </div>
+                <div class="letter-stamp">
+                  <div class="stamp-inner">
+                    <span class="stamp-en">A PIECE OF ANSWER</span>
+                    <span class="stamp-zh">答案郵筒</span>
+                    <span class="stamp-star">✦</span>
+                    <span class="stamp-value">3.65 HKD</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="letter-body">
+              <p class="answer-quote" id="answerQuote"></p>
+              <div class="letter-divider"></div>
+            </div>
+
+            <div class="letter-footer">
+              <span class="letter-wish">願這一封信，剛好接住你此刻的問題。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls-section">
+      <button id="openPostboxBtn" class="primary-btn" type="button">
+        <span class="btn-glow"></span>
+        <span class="btn-text">拿取你的信</span>
+      </button>
+
+      <div class="result-actions hidden" id="resultActions">
+        <button id="askAgainBtn" class="primary-btn" type="button">
+          <span class="btn-text">再抽一封信</span>
+        </button>
+        <button id="downloadPostcardBtn" class="secondary-btn" type="button">
+          <span class="btn-text">下載答案明信片</span>
+        </button>
+        <button id="copyBtn" class="secondary-btn" type="button">
+          <span class="btn-text">複製這封解答</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="answers.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
