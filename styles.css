@@ -115,14 +115,6 @@ body {
   transition: opacity 0.45s ease, transform 0.45s ease;
 }
 
-.eyebrow {
-  font-family: var(--font-en-serif);
-  font-size: 0.82rem;
-  letter-spacing: 0.28em;
-  color: var(--gold);
-  margin-bottom: 8px;
-}
-
 .greeting-title {
   font-family: var(--font-serif);
   font-size: clamp(1.65rem, 3.6vw, 2.3rem);
@@ -137,6 +129,15 @@ body {
   color: var(--text-muted);
   font-weight: 300;
   line-height: 1.75;
+  text-wrap: balance;
+}
+
+.subtitle-line {
+  display: block;
+}
+
+.subtitle-line > span {
+  display: inline-block;
 }
 
 /* ===== 郵筒舞台 ===== */

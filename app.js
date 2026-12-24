@@ -21,6 +21,7 @@
   const postmarkDateEl = document.getElementById("postmarkDate");
   const greetingTitleEl = document.getElementById("greetingTitle");
   const greetingSubtitleEl = document.getElementById("greetingSubtitle");
+  const initialGreetingSubtitleHtml = greetingSubtitleEl.innerHTML;
   const soundToggleBtn = document.getElementById("soundToggle");
   const soundIconEl = document.getElementById("soundIcon");
   const soundLabelEl = document.getElementById("soundLabel");
@@ -301,8 +302,7 @@
     letterCard.setAttribute("aria-hidden", "true");
 
     greetingTitleEl.textContent = "歡迎來到《答案郵筒》";
-    greetingSubtitleEl.innerHTML =
-      "請先靜下心來，在心中默想一個困擾你、或你想知道結果的問題。<br />當你準備好時，按下按鈕打開郵筒，拿取屬於你的那一封信。";
+    greetingSubtitleEl.innerHTML = initialGreetingSubtitleHtml;
 
     resultActions.classList.add("hidden");
     openPostboxBtn.classList.remove("hidden");
